@@ -887,6 +887,6 @@ iptables -D INPUT $(iptables -L INPUT -n --line-numbers | grep IP | awk '{print 
 
 <div align="center">
 
-*Version 1.0.0 | Last Updated: 2026-07-16*
+*Version 5.0.0 | Last Updated: 2026-07-16*
 
 </div>
