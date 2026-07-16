@@ -1,0 +1,95 @@
+{
+    "project": {
+        "name": "Advanced Internal Deceptive Honeypot",
+        "version": "5.0.0",
+        "base_dir": "/etc/honeypot",
+        "log_dir": "/etc/honeypot/logs"
+    },
+    "telegram": {
+        "enabled": true,
+        "bot_token": "YOUR_BOT_TOKEN_HERE",
+        "chat_id": "YOUR_CHAT_ID_HERE",
+        "startup_notification": true,
+        "alert_notification": true,
+        "max_message_length": 3500,
+        "retry_attempts": 3,
+        "retry_delay_seconds": 2
+    },
+    "honeypot_ports": {
+        "22": {
+            "name": "SSH",
+            "protocol": "tcp",
+            "banner_type": "text",
+            "banner": "SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.4\r\n",
+            "description": "Fake OpenSSH Server (Ubuntu)"
+        },
+        "23": {
+            "name": "Telnet",
+            "protocol": "tcp",
+            "banner_type": "text",
+            "banner": "\r\n\r\nMikroTik RouterOS 7.10.1 (stable)\r\nLogin: ",
+            "description": "Fake MikroTik RouterOS Telnet"
+        },
+        "445": {
+            "name": "SMB",
+            "protocol": "tcp",
+            "banner_type": "binary",
+            "banner": "\\x00\\x00\\x00\\x90\\xff\\x53\\x4d\\x42\\x72\\x00\\x00\\x00\\x00\\x18\\x53\\xc8\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\xff\\xfe\\x00\\x00\\x00\\x00\\x00\\x62\\x00\\x02\\x50\\x43\\x20\\x4e\\x45\\x54\\x57\\x4f\\x52\\x4b\\x20\\x50\\x52\\x4f\\x47\\x52\\x41\\x4d\\x20\\x31\\x2e\\x30\\x00\\x02\\x4d\\x49\\x43\\x52\\x4f\\x53\\x4f\\x46\\x54\\x20\\x4e\\x45\\x54\\x57\\x4f\\x52\\x4b\\x53\\x20\\x31\\x2e\\x30\\x33\\x00\\x02\\x4d\\x49\\x43\\x52\\x4f\\x53\\x4f\\x46\\x54\\x20\\x4e\\x45\\x54\\x57\\x4f\\x52\\x4b\\x53\\x20\\x33\\x2e\\x30\\x00\\x02\\x4c\\x41\\x4e\\x4d\\x41\\x4e\\x31\\x2e\\x30\\x00\\x02\\x4c\\x4d\\x31\\x2e\\x32\\x58\\x30\\x30\\x32\\x00\\x02\\x53\\x61\\x6d\\x62\\x61\\x00\\x02\\x4e\\x54\\x20\\x4c\\x41\\x4e\\x4d\\x41\\x4e\\x20\\x31\\x2e\\x30\\x00\\x02\\x4e\\x54\\x20\\x4c\\x4d\\x20\\x30\\x2e\\x31\\x32\\x00",
+            "description": "Fake SMBv1 Protocol (Windows)"
+        },
+        "3389": {
+            "name": "RDP",
+            "protocol": "tcp",
+            "banner_type": "binary",
+            "banner": "\\x03\\x00\\x00\\x13\\x0e\\xd0\\x00\\x00\\x12\\x34\\x00\\x02\\x1f\\x08\\x00\\x02\\x00\\x00\\x00",
+            "description": "Fake RDP Protocol (Windows)"
+        },
+        "3306": {
+            "name": "MySQL",
+            "protocol": "tcp",
+            "banner_type": "binary",
+            "banner": "\\x4a\\x00\\x00\\x00\\x0a\\x38\\x2e\\x30\\x2e\\x33\\x36\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00",
+            "description": "Fake MySQL 8.0.36 Server"
+        },
+        "6379": {
+            "name": "Redis",
+            "protocol": "tcp",
+            "banner_type": "text",
+            "banner": "+PONG\r\n",
+            "description": "Fake Redis Server"
+        },
+        "8080": {
+            "name": "HTTP-Admin",
+            "protocol": "tcp",
+            "banner_type": "text",
+            "banner": "HTTP/1.1 200 OK\r\nServer: Apache/2.4.41 (Ubuntu)\r\nContent-Type: text/html; charset=UTF-8\r\nConnection: close\r\n\r\n<!DOCTYPE html>\n<html>\n<head>\n<title>Router Admin Panel</title>\n<style>\nbody{font-family:Arial;margin:40px;background:#f0f0f0}\n.login-box{background:white;padding:20px;border-radius:5px;max-width:400px;margin:0 auto;box-shadow:0 2px 5px rgba(0,0,0,0.1)}\nh2{color:#333;text-align:center}\ninput{width:100%;padding:10px;margin:10px 0;border:1px solid #ddd;border-radius:3px}\n.btn{background:#007bff;color:white;border:none;padding:10px 20px;cursor:pointer;width:100%}\n</style>\n</head>\n<body>\n<div class=\"login-box\">\n<h2>Router Admin Panel</h2>\n<form>\n<input type=\"text\" placeholder=\"Username\">\n<input type=\"password\" placeholder=\"Password\">\n<button class=\"btn\" type=\"submit\">Login</button>\n</form>\n</div>\n</body>\n</html>",
+            "description": "Fake HTTP Admin Panel"
+        }
+    },
+    "security": {
+        "ban_duration_seconds": 3600,
+        "whitelist_ip": [
+            "127.0.0.1",
+            "192.168.1.1",
+            "10.0.0.1"
+        ],
+        "whitelist_mac": [
+            "00:00:00:00:00:00"
+        ],
+        "auto_ban_enabled": true,
+        "ban_chains": ["INPUT", "FORWARD"],
+        "iptables_bin": "/usr/sbin/iptables"
+    },
+    "nmap": {
+        "enabled": true,
+        "scan_flags": "-O -sV -T4 --max-retries 1 --host-timeout 60s",
+        "timeout_seconds": 120,
+        "skip_private_ips": true,
+        "skip_localhost": true
+    },
+    "logging": {
+        "console_output": true,
+        "file_output": true,
+        "log_level": "INFO"
+    }
+}
