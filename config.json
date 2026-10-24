@@ -6,7 +6,7 @@
         "log_dir": "/etc/honeypot/logs"
     },
     "telegram": {
-        "enabled": true,
+        "enabled": false,
         "bot_token": "YOUR_BOT_TOKEN_HERE",
         "chat_id": "YOUR_CHAT_ID_HERE",
         "startup_notification": true,

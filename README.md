@@ -249,8 +249,10 @@ chmod 755 /etc/init.d/honeypot
 ### Quick Deploy (One Command)
 
 ```bash
-# Local Linux testing (no root required for high ports)
-curl -sSL https://raw.githubusercontent.com/EngSajjad21/honeypot/main/deploy.sh | bash
+# Local Linux testing (review the script before execution)
+curl -O https://raw.githubusercontent.com/EngSajjad21/Honeypot/main/deploy.sh
+less deploy.sh
+bash deploy.sh
 
 # Or manually:
 mkdir -p ~/honeypot/logs && cd ~/honeypot
